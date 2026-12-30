@@ -1,5 +1,5 @@
 === Nexus Mart 3D ===
-Contributors: nexusmart
+Contributors: ildrm
 Tags: woocommerce, threejs, virtual store, rtl, shopping
 Requires at least: 6.4
 Requires PHP: 7.4
@@ -50,11 +50,12 @@ The avatar walks or runs around dynamically generated departments. Search/filter
 The shortcode honors the active WordPress locale and direction by default. Change language/direction in game settings, or pass locale and direction shortcode attributes. Built-in UI languages: English, Persian, Arabic. WordPress/WooCommerce remains the source of product titles, taxonomies and prices. The optional nexus_mart_3d_ui_translations filter receives an English-keyed string dictionary and locale. WPML/Polylang language context is forwarded when supplied; merchant-specific multilingual behavior must be tested. No external font or JS service is required for ordinary browsing. Optional camera mode downloads pinned MediaPipe code/model from jsDelivr and Google; custom GLB mode downloads a pinned Three.js loader. Camera frames are processed locally. HTTPS and appropriate browser permissions are required. The plugin iframe allows camera and gamepad access, subject to the merchant/site Permissions-Policy. Hardware camera/controller/console and real WooCommerce tests must be conducted on staging.
 
 == Compatibility notes ==
-Requires current WooCommerce Store API functionality and normal first-party WooCommerce session cookies. The shortcode serves from the same origin as the store. If REST API or cookies are blocked by a security/caching plugin, checkout/cart cannot sync; adjust the merchant configuration without disabling security. WooCommerce checkout and cart use native APIs/URLs. The hosted external catalog preview is read-only. No API credentials, card data, billing fields or order settings are exposed by the catalog endpoint. PHP lint and actual gateway transactions were not possible in the build environment. Validate installation, logged-in and guest cart, variable products, taxes/shipping, coupons and each enabled payment gateway on staging before production.
+Requires current WooCommerce Store API functionality and normal first-party WooCommerce session cookies. The shortcode serves from the same origin as the store. If REST API or cookies are blocked by a security/caching plugin, checkout/cart cannot sync; adjust the merchant configuration without disabling security. WooCommerce checkout and cart use native APIs/URLs. The hosted external catalog preview is read-only. No API credentials, card data, billing fields or order settings are exposed by the catalog endpoint. Validate installation, logged-in and guest cart, variable products, taxes/shipping, coupons and each enabled payment gateway on staging before production.
 
 == Changelog ==
 = 4.1.0 =
 12 source-verified robot models; OEM-derived visual geometry, source licenses, native-joint kinematic motion, movement preview and low-detail source mesh fallback.
+Fixed WooCommerce cart requests in browsers and kept map search results clickable in narrow page embeds.
 
 = 4.0.0 =
 150 original avatar options, improved rigs/retail architecture, gamepad and optional local two-hand camera input, licensed GLB support.

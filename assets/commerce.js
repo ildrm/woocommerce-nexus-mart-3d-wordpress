@@ -11,7 +11,7 @@ export function normalizeCart(response){
  return {items,count:Number(response.items_count)||items.reduce((a,i)=>a+i.qty,0),total:cartMoney(response.totals.total_price,response.totals.currency_minor_unit),subtotal:cartMoney(response.totals.total_items,response.totals.currency_minor_unit),currency:response.totals.currency_code||'USD',paymentMethods:Array.isArray(response.payment_methods)?response.payment_methods.map(String):null};
 }
 export class WooCart{
- constructor(endpoint,{fetcher=globalThis.fetch,origin=globalThis.location?.origin,onChange=()=>{}}={}){
+ constructor(endpoint,{fetcher=globalThis.fetch.bind(globalThis),origin=globalThis.location?.origin,onChange=()=>{}}={}){
   this.endpoint=sameOriginUrl(endpoint,origin);if(!this.endpoint)throw Error('Cart API must be on the same origin.');const u=new URL(this.endpoint),route=u.searchParams.get('rest_route')||u.pathname;if(!/\/wc\/store\/v1\/cart\/?$/.test(route))throw Error('The WooCommerce Store API cart URL is invalid.');this.fetcher=fetcher;this.onChange=onChange;this.nonce=null;this.state=null;this.queue=Promise.resolve()
  }
  async request(action='',body=null,retry=true){
